@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Into the Woods — Happy Birthday!</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Patrick+Hand&family=Quicksand:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Ambient Forest Backdrop -->
+  <div class="forest-backdrop" aria-hidden="true">
+    <div class="sunbeams"></div>
+    <svg class="forest-trees forest-trees--far" viewBox="0 0 1440 420" preserveAspectRatio="none">
+      <path d="M0,420 L0,250 L45,165 L85,245 L125,130 L175,255 L220,175 L265,260 L315,120 L370,250 L420,180 L470,265 L525,140 L575,245 L625,165 L680,260 L735,115 L790,255 L845,175 L895,250 L950,135 L1005,260 L1060,170 L1115,255 L1170,125 L1225,250 L1280,175 L1335,255 L1390,145 L1440,240 L1440,420 Z" />
+    </svg>
+    <svg class="forest-trees forest-trees--mid" viewBox="0 0 1440 360" preserveAspectRatio="none">
+      <path d="M0,360 L0,210 L60,115 L115,220 L170,95 L235,235 L295,130 L355,225 L415,105 L475,235 L540,140 L605,230 L665,90 L730,225 L795,135 L860,235 L925,100 L990,225 L1055,145 L1120,235 L1185,95 L1250,230 L1315,140 L1380,220 L1440,160 L1440,360 Z" />
+    </svg>
+    <div class="forest-floor"></div>
+    <div id="ambientParticles" class="ambient-particles"></div>
+  </div>
+
+  <!-- Confetti Canvas for Page 3 Acceptance -->
+  <canvas id="confettiCanvas" class="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Main Card Container -->
+  <main class="app-shell">
+    <!-- Sequential Progress Trail -->
+    <nav class="trail-nav" aria-label="Birthday card sections">
+      <button
+        type="button"
+        class="trail-step is-active"
+        data-step="1"
+        aria-current="step"
+      >
+        <span class="trail-badge">1</span>
+        <span class="trail-label">The Scarf</span>
+      </button>
+      <span class="trail-connector" aria-hidden="true"></span>
+      <button
+        type="button"
+        class="trail-step is-locked"
+        data-step="2"
+        disabled
+        aria-disabled="true"
+        title="Wait for the cat to finish crocheting the scarf"
+      >
+        <span class="trail-badge">2</span>
+        <span class="trail-label">The Message</span>
+        <span class="lock-icon" aria-hidden="true">🔒</span>
+      </button>
+      <span class="trail-connector" aria-hidden="true"></span>
+      <button
+        type="button"
+        class="trail-step is-locked"
+        data-step="3"
+        disabled
+        aria-disabled="true"
+        title="Catch the forest fairy on Page 2 to unlock"
+      >
+        <span class="trail-badge">3</span>
+        <span class="trail-label">The Question</span>
+        <span class="lock-icon" aria-hidden="true">🔒</span>
+      </button>
+    </nav>
+
+    <!-- =========================================================
+         PAGE 1: LANDING PAGE — CAT CROCHETING A SCARF (5 SECONDS)
+         ========================================================= -->
+    <section id="page1" class="card-page is-visible" aria-labelledby="page1Title">
+      <div class="forest-corner forest-corner--tl" aria-hidden="true">🌿</div>
+      <div class="forest-corner forest-corner--tr" aria-hidden="true">🍃</div>
+
+      <header class="page-header">
+        <p class="eyebrow">Clearing I • Forest Welcome</p>
+        <h1 id="page1Title" class="page-title">Knitting a Little Warmth</h1>
+      </header>
+
+      <div class="cat-stage">
+        <!-- Animated Crocheting Cat + Growing Scarf SVG -->
+        <svg
+          class="cat-scene"
+          viewBox="0 0 640 320"
+          role="img"
+          aria-label="A cozy forest cat crocheting a scarf that grows longer over 5 seconds"
+        >
+          <defs>
+            <linearGradient id="logGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#6b4a2f" />
+              <stop offset="100%" stop-color="#432b19" />
+            </linearGradient>
+            <linearGradient id="scarfGrad" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#d46a4c" />
+              <stop offset="25%" stop-color="#e3a857" />
+              <stop offset="50%" stop-color="#5d8c5a" />
+              <stop offset="75%" stop-color="#d46a4c" />
+              <stop offset="100%" stop-color="#e3a857" />
+            </linearGradient>
+            <pattern id="knitRibs" width="16" height="28" patternUnits="userSpaceOnUse">
+              <path
+                d="M2,4 Q8,14 2,24 M10,4 Q16,14 10,24"
+                fill="none"
+                stroke="rgba(255,248,230,0.34)"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
+            </pattern>
+            <clipPath id="scarfClip">
+              <rect id="scarfClipRect" x="235" y="176" width="0" height="72" rx="10" />
+            </clipPath>
+          </defs>
+
+          <!-- Mossy Forest Log & Ground -->
+          <ellipse cx="320" cy="284" rx="255" ry="22" fill="rgba(13, 30, 18, 0.45)" />
+          <rect x="65" y="236" width="510" height="44" rx="22" fill="url(#logGrad)" />
+          <ellipse cx="95" cy="258" rx="16" ry="22" fill="#8b6542" />
+          <ellipse cx="95" cy="258" rx="9" ry="13" fill="#634227" />
+          <!-- Moss patches on log -->
+          <path d="M125,238 Q165,224 205,238 Q230,228 255,238 Z" fill="#5e8c49" />
+          <path d="M405,238 Q445,224 490,238 Q525,229 545,238 Z" fill="#4f7c3d" />
+
+          <!-- Little Mushrooms -->
+          <g transform="translate(505, 218)">
+            <rect x="8" y="14" width="8" height="16" rx="3" fill="#f3e9d2" />
+            <path d="M0,16 Q12,-4 24,16 Z" fill="#c95f44" />
+            <circle cx="8" cy="10" r="2" fill="#fff6e0" />
+            <circle cx="15" cy="8" r="1.6" fill="#fff6e0" />
+          </g>
+          <g transform="translate(532, 226) scale(0.75)">
+            <rect x="8" y="14" width="8" height="16" rx="3" fill="#f3e9d2" />
+            <path d="M0,16 Q12,-4 24,16 Z" fill="#d98943" />
+          </g>
+
+          <!-- Yarn Ball & Trailing Thread -->
+          <g transform="translate(105, 198)">
+            <circle cx="28" cy="28" r="24" fill="#d46a4c" />
+            <path d="M10,20 Q28,8 46,24" fill="none" stroke="#f09c7c" stroke-width="3" stroke-linecap="round" />
+            <path d="M8,32 Q28,44 48,28" fill="none" stroke="#a6472e" stroke-width="3" stroke-linecap="round" />
+            <path d="M18,8 Q34,26 22,50" fill="none" stroke="#f09c7c" stroke-width="2.5" stroke-linecap="round" />
+            <path d="M48,18 Q76,-8 102,12" fill="none" stroke="#e38866" stroke-width="3" stroke-linecap="round" />
+          </g>
+
+          <!-- The Growing Crocheted Scarf (Clipped Width Expands Over 5 Seconds) -->
+          <g clip-path="url(#scarfClip)">
+            <path
+              d="M235,190 Q315,182 395,195 Q475,208 555,192 L555,224 Q475,240 395,227 Q315,214 235,222 Z"
+              fill="url(#scarfGrad)"
+            />
+            <path
+              d="M235,190 Q315,182 395,195 Q475,208 555,192 L555,224 Q475,240 395,227 Q315,214 235,222 Z"
+              fill="url(#knitRibs)"
+            />
+            <!-- Scarf top highlight -->
+            <path
+              d="M237,192 Q315,184 395,197 Q475,210 553,194"
+              fill="none"
+              stroke="rgba(255,255,255,0.28)"
+              stroke-width="2"
+            />
+          </g>
+
+          <!-- Tassel Fringe at Tip of Scarf (moves dynamically with scarf tip) -->
+          <g id="scarfTassels" transform="translate(235, 190)" opacity="0">
+            <line x1="0" y1="4" x2="13" y2="2" stroke="#e3a857" stroke-width="3" stroke-linecap="round" />
+            <line x1="0" y1="12" x2="15" y2="12" stroke="#d46a4c" stroke-width="3" stroke-linecap="round" />
+            <line x1="0" y1="20" x2="14" y2="22" stroke="#5d8c5a" stroke-width="3" stroke-linecap="round" />
+            <line x1="0" y1="28" x2="12" y2="31" stroke="#e3a857" stroke-width="3" stroke-linecap="round" />
+          </g>
+
+          <!-- Cozy Cat Character -->
+          <g class="cat-body-group">
+            <!-- Swishing Tail -->
+            <path
+              class="cat-tail"
+              d="M168,225 Q134,218 128,184 Q124,162 142,158"
+              fill="none"
+              stroke="#df9e60"
+              stroke-width="15"
+              stroke-linecap="round"
+            />
+            <path
+              class="cat-tail"
+              d="M132,172 Q130,162 142,158"
+              fill="none"
+              stroke="#fff4e2"
+              stroke-width="15"
+              stroke-linecap="round"
+            />
+
+            <!-- Torso -->
+            <ellipse cx="195" cy="198" rx="44" ry="48" fill="#df9e60" />
+            <!-- Belly Patch -->
+            <ellipse cx="204" cy="204" rx="26" ry="34" fill="#fff4e2" />
+
+            <!-- Little Sitting Feet -->
+            <ellipse cx="176" cy="240" rx="16" ry="9" fill="#fff4e2" />
+            <ellipse cx="215" cy="240" rx="16" ry="9" fill="#fff4e2" />
+
+            <!-- Head -->
+            <g class="cat-head">
+              <!-- Ears -->
+              <polygon points="160,122 152,80 186,104" fill="#df9e60" />
+              <polygon points="163,115 158,90 179,104" fill="#f3b6ad" />
+              <polygon points="205,104 236,80 230,122" fill="#df9e60" />
+              <polygon points="211,104 230,90 226,115" fill="#f3b6ad" />
+
+              <!-- Head Circle -->
+              <ellipse cx="195" cy="134" rx="38" ry="34" fill="#df9e60" />
+              <!-- Forehead Stripes -->
+              <path d="M195,101 L195,113 M184,104 L187,114 M206,104 L203,114" stroke="#b97236" stroke-width="3.5" stroke-linecap="round" />
+
+              <!-- Cute Cozy Glasses / Focused Eyes -->
+              <circle cx="182" cy="132" r="5" fill="#231c16" />
+              <circle cx="180.5" cy="130" r="1.7" fill="#ffffff" />
+              <circle cx="212" cy="132" r="5" fill="#231c16" />
+              <circle cx="210.5" cy="130" r="1.7" fill="#ffffff" />
+
+              <!-- Rosy Cheeks -->
+              <ellipse cx="170" cy="141" rx="6" ry="3.5" fill="#f29d93" opacity="0.7" />
+              <ellipse cx="222" cy="141" rx="6" ry="3.5" fill="#f29d93" opacity="0.7" />
+
+              <!-- Nose & Mouth -->
+              <polygon points="194,138 200,138 197,142" fill="#e5807c" />
+              <path d="M191,145 Q194,149 197,143 Q200,149 203,145" fill="none" stroke="#4a3121" stroke-width="2" stroke-linecap="round" />
+
+              <!-- Whiskers -->
+              <path d="M150,134 L168,137 M148,143 L168,143" stroke="#7c5234" stroke-width="1.6" stroke-linecap="round" />
+              <path d="M224,137 L242,134 M224,143 L244,143" stroke="#7c5234" stroke-width="1.6" stroke-linecap="round" />
+            </g>
+
+            <!-- Animated Crocheting Paws + Hook -->
+            <g class="cat-paw-left">
+              <path d="M174,178 Q196,178 214,190" fill="none" stroke="#df9e60" stroke-width="14" stroke-linecap="round" />
+              <circle cx="216" cy="191" r="8" fill="#fff4e2" />
+              <!-- Wooden Crochet Hook Left -->
+              <line x1="205" y1="205" x2="246" y2="173" stroke="#a67244" stroke-width="4" stroke-linecap="round" />
+              <path d="M246,173 Q251,170 248,177" fill="none" stroke="#a67244" stroke-width="3.5" stroke-linecap="round" />
+            </g>
+
+            <g class="cat-paw-right">
+              <path d="M214,176 Q228,186 234,200" fill="none" stroke="#df9e60" stroke-width="14" stroke-linecap="round" />
+              <circle cx="234" cy="201" r="8" fill="#fff4e2" />
+              <!-- Wooden Crochet Hook Right -->
+              <line x1="224" y1="210" x2="255" y2="180" stroke="#c8945e" stroke-width="4" stroke-linecap="round" />
+            </g>
+          </g>
+        </svg>
+      </div>
+
+      <!-- Loading Status & Progress Bar -->
+      <div class="loading-panel">
+        <div class="loading-meta">
+          <span id="loadingStatusText" class="loading-status">Crocheting a cozy forest scarf...</span>
+          <span id="loadingPercent" class="loading-percent">0%</span>
+        </div>
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="scarfProgressBar">
+          <div id="scarfProgressFill" class="progress-fill"></div>
+        </div>
+        <p id="page1Hint" class="condition-hint">
+          Hold tight — the path deeper into the forest opens once the scarf is finished (5s).
+        </p>
+      </div>
+
+      <div class="page-actions">
+        <button id="toPage2Btn" type="button" class="forest-btn" disabled>
+          <span class="btn-icon">🔒</span>
+          <span class="btn-text">Still Crocheting...</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PAGE 2: MESSAGE — FLYING FAIRY & BIRTHDAY NOTE
+         ========================================================= -->
+    <section id="page2" class="card-page" aria-labelledby="page2Title" hidden>
+      <!-- Flying Fairy Layer -->
+      <div id="fairyStage" class="fairy-stage">
+        <button
+          id="fairyBtn"
+          type="button"
+          class="fairy-button"
+          aria-label="Catch the flying forest fairy to unlock the next section"
+          title="Tap the fairy!"
+        >
+          <span class="fairy-aura" aria-hidden="true"></span>
+          <svg class="fairy-svg" viewBox="0 0 110 110" width="88" height="88" aria-hidden="true">
+            <defs>
+              <radialGradient id="fairyGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#fff8b8" stop-opacity="0.95" />
+                <stop offset="60%" stop-color="#a8f0c6" stop-opacity="0.45" />
+                <stop offset="100%" stop-color="#a8f0c6" stop-opacity="0" />
+              </radialGradient>
+            </defs>
+            <circle cx="55" cy="55" r="46" fill="url(#fairyGlow)" />
+            <!-- Fluttering Wings -->
+            <g class="fairy-wings">
+              <path d="M52,48 Q20,16 16,42 Q18,62 50,54 Z" fill="rgba(216, 255, 238, 0.85)" stroke="#fff7c2" stroke-width="1.5" />
+              <path d="M50,55 Q24,62 28,80 Q40,84 52,60 Z" fill="rgba(182, 245, 224, 0.78)" stroke="#fff7c2" stroke-width="1.2" />
+              <path d="M58,48 Q90,16 94,42 Q92,62 60,54 Z" fill="rgba(216, 255, 238, 0.85)" stroke="#fff7c2" stroke-width="1.5" />
+              <path d="M60,55 Q86,62 82,80 Q70,84 58,60 Z" fill="rgba(182, 245, 224, 0.78)" stroke="#fff7c2" stroke-width="1.2" />
+            </g>
+            <!-- Fairy Body & Dress -->
+            <path d="M49,50 L61,50 L66,76 Q55,82 44,76 Z" fill="#63b57d" />
+            <path d="M47,68 Q55,75 63,68" fill="none" stroke="#d8f7b8" stroke-width="2" />
+            <!-- Head & Hair -->
+            <circle cx="55" cy="39" r="9" fill="#ffe2c6" />
+            <path d="M45,40 Q46,27 55,27 Q65,27 66,40 Q62,33 55,33 Q48,33 45,40 Z" fill="#6e4427" />
+            <circle cx="52" cy="39" r="1.2" fill="#2d1f14" />
+            <circle cx="58" cy="39" r="1.2" fill="#2d1f14" />
+            <!-- Tiny Wand -->
+            <line x1="63" y1="54" x2="80" y2="36" stroke="#e4c27a" stroke-width="2" stroke-linecap="round" />
+            <polygon points="81,31 83,35 87,36 83,38 82,42 79,38 75,37 79,35" fill="#fff6a8" />
+          </svg>
+        </button>
+      </div>
+
+      <header class="page-header">
+        <p class="eyebrow">Clearing II • Whispered in the Pines</p>
+        <h1 id="page2Title" class="page-title">A Note Carried by Fairy Wings</h1>
+      </header>
+
+      <article class="parchment-letter">
+        <p class="birthday-message">
+          Hey kiddo. Unjani Hlanya lam. Bona, i havent told you that i love you in a while mara thats your fault name. but anyway Happy birthday Hey... it's been a whole year of nonsense and plenty of surprises and tiny nyana happy moments and here we are celebrating you chasing thirty now. Year by year we make it and sizo fika, sidlule. Ngyak'thanda Nja yam and i hope you have an awesome day ahead of you...and that should be the only place you looking...AHEAD
+        </p>
+      </article>
+
+      <p id="page2Hint" class="condition-hint">
+        ✨ Condition to unlock the next clearing: Tap the flying forest fairy to catch her blessing!
+      </p>
+
+      <div class="page-actions">
+        <button id="backToPage1Btn" type="button" class="forest-btn forest-btn--secondary">
+          ← Back to the Cat
+        </button>
+        <button id="toPage3Btn" type="button" class="forest-btn" disabled>
+          <span class="btn-icon">🔒</span>
+          <span class="btn-text">Catch the Fairy First</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PAGE 3: INTERACTION — AWKWARD EYES + QUESTION + REACTIONS
+         ========================================================= -->
+    <section id="page3" class="card-page" aria-labelledby="page3Title" hidden>
+      <header class="page-header">
+        <p class="eyebrow">Clearing III • The Honest Truth</p>
+        <h1 id="page3Title" class="page-title sr-only">Age Check</h1>
+      </header>
+
+      <!-- Awkward Side-to-Side Blinking Eyes -->
+      <div class="eyes-stage" id="eyesStage">
+        <svg
+          id="eyesSvg"
+          class="awkward-eyes-svg"
+          viewBox="0 0 360 150"
+          role="img"
+          aria-label="Pair of eyes glancing awkwardly side to side and blinking"
+        >
+          <!-- Subtle Leafy Bush Framing -->
+          <path d="M22,126 Q55,70 110,92 Q155,58 180,88 Q205,58 250,92 Q305,70 338,126 Z" fill="rgba(29, 64, 38, 0.55)" />
+
+          <!-- Left Eyebrow -->
+          <path id="browLeft" class="eyebrow-arch" d="M62,28 Q108,14 148,28" fill="none" stroke="#e9e0c9" stroke-width="6" stroke-linecap="round" />
+          <!-- Right Eyebrow -->
+          <path id="browRight" class="eyebrow-arch" d="M212,28 Q252,14 298,28" fill="none" stroke="#e9e0c9" stroke-width="6" stroke-linecap="round" />
+
+          <!-- Left Eye -->
+          <g class="eye-unit" transform="translate(108, 78)">
+            <ellipse cx="0" cy="0" rx="50" ry="34" fill="#fffdf6" stroke="#2c3a29" stroke-width="4" />
+            <g class="pupil-group">
+              <circle cx="0" cy="0" r="18" fill="#4f6d43" />
+              <circle cx="0" cy="0" r="10" fill="#182016" />
+              <circle cx="-5" cy="-6" r="4" fill="#ffffff" />
+              <circle cx="5" cy="5" r="1.8" fill="#ffffff" opacity="0.7" />
+            </g>
+            <!-- Eyelid Overlay for Blink -->
+            <ellipse class="eyelid" cx="0" cy="0" rx="51" ry="35" fill="#2c4931" />
+          </g>
+
+          <!-- Right Eye -->
+          <g class="eye-unit" transform="translate(252, 78)">
+            <ellipse cx="0" cy="0" rx="50" ry="34" fill="#fffdf6" stroke="#2c3a29" stroke-width="4" />
+            <g class="pupil-group">
+              <circle cx="0" cy="0" r="18" fill="#4f6d43" />
+              <circle cx="0" cy="0" r="10" fill="#182016" />
+              <circle cx="-5" cy="-6" r="4" fill="#ffffff" />
+              <circle cx="5" cy="5" r="1.8" fill="#ffffff" opacity="0.7" />
+            </g>
+            <!-- Eyelid Overlay for Blink -->
+            <ellipse class="eyelid" cx="0" cy="0" rx="51" ry="35" fill="#2c4931" />
+          </g>
+        </svg>
+      </div>
+
+      <!-- Casual Question -->
+      <p class="casual-question" id="casualQuestion">
+        you do know that u chasing thirty now..right..?
+      </p>
+
+      <!-- Two Choice Buttons -->
+      <div class="choice-row" id="choiceRow">
+        <button id="acceptBtn" type="button" class="forest-btn choice-btn choice-btn--accept">
+          I've accepted it
+        </button>
+        <button id="voetsekBtn" type="button" class="forest-btn choice-btn choice-btn--voetsek">
+          voetsek
+        </button>
+      </div>
+
+      <!-- Reaction Area: Accepted -->
+      <div id="acceptedOutcome" class="outcome-panel outcome-panel--accepted" hidden>
+        <p class="outcome-headline">welcome to the crew</p>
+        <p class="outcome-subtext">Confetti everywhere — the thirties club has snacks, naps, and zero regrets! 🎉🌿</p>
+      </div>
+
+      <!-- Reaction Area: Voetsek (Animated Tongue Sticking Out + "Nawe") -->
+      <div id="voetsekOutcome" class="outcome-panel outcome-panel--voetsek" hidden>
+        <div class="mouth-stage" aria-label="Animated mouth with tongue moving out and teasingly sticking out">
+          <svg class="tongue-svg" viewBox="0 0 220 200" width="210" height="190">
+            <defs>
+              <clipPath id="mouthCavityClip">
+                <path d="M38,68 Q110,44 182,68 Q174,116 110,118 Q46,116 38,68 Z" />
+              </clipPath>
+              <clipPath id="tongueEmergeClip">
+                <path d="M38,66 Q110,48 182,66 L196,200 L24,200 Z" />
+              </clipPath>
+              <linearGradient id="tongueGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#e55e72" />
+                <stop offset="65%" stop-color="#f2798a" />
+                <stop offset="100%" stop-color="#d44b62" />
+              </linearGradient>
+            </defs>
+
+            <!-- Outer Lips Shadow -->
+            <path
+              d="M30,66 Q110,34 190,66 Q182,126 110,128 Q38,126 30,66 Z"
+              fill="#9e4350"
+            />
+            <!-- Dark Mouth Interior -->
+            <path
+              d="M38,68 Q110,44 182,68 Q174,116 110,118 Q46,116 38,68 Z"
+              fill="#3b121b"
+            />
+            <!-- Upper Teeth Row -->
+            <g clip-path="url(#mouthCavityClip)">
+              <path
+                d="M52,55 Q110,46 168,55 L164,70 Q110,66 56,70 Z"
+                fill="#fff9ef"
+              />
+            </g>
+
+            <!-- Animated Tongue (starts tucked inside mouth, slides out & teasingly wags) -->
+            <g clip-path="url(#tongueEmergeClip)">
+              <g id="tongueGroup" class="tongue-group">
+                <path
+                  d="M78,66 Q110,62 142,66 L144,126 Q144,166 110,168 Q76,166 76,126 Z"
+                  fill="url(#tongueGrad)"
+                  stroke="#b83b50"
+                  stroke-width="2.5"
+                />
+                <!-- Tongue Center Groove -->
+                <path
+                  d="M110,74 L110,145"
+                  fill="none"
+                  stroke="#bf4257"
+                  stroke-width="3"
+                  stroke-linecap="round"
+                />
+                <!-- Wet Highlight -->
+                <ellipse cx="96" cy="118" rx="6" ry="16" fill="rgba(255,255,255,0.25)" />
+              </g>
+            </g>
+
+            <!-- Upper Lip Top Rim to keep tongue emerging cleanly from INSIDE the mouth -->
+            <path
+              d="M30,66 Q80,44 110,52 Q140,44 190,66 Q142,56 110,60 Q78,56 30,66 Z"
+              fill="#c95b69"
+            />
+          </svg>
+        </div>
+        <p class="nawe-word">Nawe</p>
+      </div>
+
+      <div class="page-actions page-actions--center">
+        <button id="backToPage2Btn" type="button" class="forest-btn forest-btn--secondary">
+          ← Re-read Message
+        </button>
+        <button id="resetChoiceBtn" type="button" class="forest-btn forest-btn--secondary" hidden>
+          ↻ Ask Again
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
